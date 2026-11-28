@@ -68,8 +68,11 @@ def mfig(title, sub, items, foot_text, quote, zh_no):
     for i, (fn, cap) in enumerate(items):
         x = xs[i]
         s += panel(x, 150, 210, 260)
-        s += flat(fn(x + 105, 360))
-        s.append(t(x + 105, 426, cap, 7.8, DARK, "middle"))
+        cx = x + 105
+        s.append('<g transform="translate(%.1f,305) scale(1.22) translate(-%.1f,-305)">' % (cx, cx))
+        s += flat(fn(cx, 305))
+        s.append('</g>')
+        s.append(t(cx, 426, cap, 7.8, DARK, "middle"))
     s += foot(foot_text, quote)
     return "".join(s)
 
@@ -126,12 +129,14 @@ def balance(x, y, s=1.0):
 
 
 def scroll(x, y, s=1.0):
-    b = [rect(x-34*s, y-46*s, 68*s, 92*s, 0.28, DARK),
-         line(x-22*s, y-30*s, x+22*s, y-30*s, 0.18, LIGHT),
-         line(x-22*s, y-16*s, x+22*s, y-16*s, 0.18, LIGHT),
-         line(x-22*s, y-2*s, x+10*s, y-2*s, 0.18, LIGHT),
-         line(x-34*s, y-46*s, x-46*s, y-38*s, 0.2, DARK),
-         line(x+34*s, y-46*s, x+46*s, y-38*s, 0.2, DARK)]
+    b = [rect(x-30*s, y-42*s, 60*s, 84*s, 0.26, DARK),
+         rect(x-39*s, y-44*s, 9*s, 88*s, 0.24, DARK),
+         rect(x+30*s, y-44*s, 9*s, 88*s, 0.24, DARK),
+         p(f"M {x-39*s} {y-44*s} Q {x-44*s} {y} {x-39*s} {y+44*s}", 0.18, LIGHT),
+         p(f"M {x+39*s} {y-44*s} Q {x+44*s} {y} {x+39*s} {y+44*s}", 0.18, LIGHT),
+         line(x-20*s, y-24*s, x+20*s, y-24*s, 0.16, LIGHT),
+         line(x-20*s, y-10*s, x+20*s, y-10*s, 0.16, LIGHT),
+         line(x-20*s, y+4*s, x+8*s, y+4*s, 0.16, LIGHT)]
     return b
 
 
@@ -339,10 +344,65 @@ def chicken(x, y, s=1.0):
 
 
 def road_grass(x, y, s=1.0):
-    b = [line(x-80*s, y+34*s, x+80*s, y-36*s, 0.22, DARK),
-         line(x-80*s, y+42*s, x+80*s, y-28*s, 0.22, DARK)]
-    for i in range(4):
-        b.append(plant(x-60*s+i*38*s, y+4*s, 0.55, 3, False))
+    b = [line(x-78*s, y+32*s, x+78*s, y-32*s, 0.24, DARK),
+         line(x-78*s, y+40*s, x+78*s, y-24*s, 0.24, DARK)]
+    for i in range(5):
+        xx = x - 56*s + i*28*s
+        yy = y + 8*s - i*7*s
+        b += [line(xx, yy+16*s, xx-2*s, yy-2*s, 0.18, LIGHT),
+              line(xx, yy+16*s, xx-9*s, yy+4*s, 0.16, LIGHT),
+              line(xx, yy+16*s, xx+7*s, yy+3*s, 0.16, LIGHT)]
+    return b
+
+
+def simple_tree(x, y, s=1.0):
+    b = [line(x, y, x, y-64*s, 0.3, DARK),
+         line(x, y-34*s, x-24*s, y-56*s, 0.24, DARK),
+         line(x, y-40*s, x+22*s, y-62*s, 0.24, DARK),
+         line(x, y-24*s, x-18*s, y-30*s, 0.2, DARK)]
+    for dx, dy in ((-24,-60),(-8,-72),(12,-70),(28,-56),(-28,-42),(22,-40)):
+        b.append(p(f"M {x+dx*s} {y+dy*s} Q {x+(dx-10)*s} {y+(dy-16)*s} {x+dx*s} {y+(dy-26)*s} Q {x+(dx+10)*s} {y+(dy-16)*s} {x+dx*s} {y+dy*s} Z", 0.16, LIGHT))
+    return b
+
+
+def small_house(x, y, s=1.0):
+    w, h = 54*s, 42*s
+    b = [rect(x-w/2, y-h, w, h, 0.28, DARK),
+         p(f"M {x-w/2-8*s} {y-h} L {x} {y-h-28*s} L {x+w/2+8*s} {y-h} Z", 0.3, DARK),
+         rect(x-8*s, y-24*s, 16*s, 24*s, 0.22, DARK),
+         line(x-w/2-8*s, y-h, x+w/2+8*s, y-h, 0.22, DARK)]
+    return b
+
+
+def reed(x, y, s=1.0):
+    b = []
+    for i in range(3):
+        xx = x - 18*s + i*18*s
+        b += [line(xx, y+24*s, xx, y-34*s, 0.2, DARK),
+              p(f"M {xx} {y-6*s} L {xx-12*s} {y-18*s} L {xx} {y-14*s} Z", 0.16, LIGHT),
+              p(f"M {xx} {y-18*s} L {xx+12*s} {y-30*s} L {xx} {y-26*s} Z", 0.16, LIGHT)]
+    return b
+
+
+def rabbit(x, y, s=1.0):
+    b = [p(f"M {x-30*s} {y-8*s} Q {x-10*s} {y-30*s} {x+18*s} {y-22*s} Q {x+34*s} {y-8*s} {x+24*s} {y+8*s} Q {x-2*s} {y+16*s} {x-26*s} {y+8*s} Z", 0.3, DARK),
+         circ(x+22*s, y-30*s, 9*s, 0.24, DARK),
+         p(f"M {x+18*s} {y-38*s} Q {x+12*s} {y-68*s} {x+20*s} {y-70*s} Q {x+26*s} {y-60*s} {x+26*s} {y-38*s} Z", 0.22, DARK),
+         p(f"M {x+28*s} {y-38*s} Q {x+30*s} {y-66*s} {x+38*s} {y-64*s} Q {x+40*s} {y-54*s} {x+36*s} {y-38*s} Z", 0.22, DARK),
+         line(x-16*s, y+10*s, x-18*s, y+28*s, 0.18, DARK),
+         line(x+10*s, y+10*s, x+12*s, y+28*s, 0.18, DARK),
+         circ(x-34*s, y, 5*s, 0.18, DARK)]
+    return b
+
+
+def dog(x, y, s=1.0):
+    b = [p(f"M {x-32*s} {y-10*s} Q {x-8*s} {y-32*s} {x+18*s} {y-24*s} Q {x+34*s} {y-10*s} {x+26*s} {y+8*s} L {x-26*s} {y+8*s} Z", 0.3, DARK),
+         circ(x+24*s, y-30*s, 10*s, 0.24, DARK),
+         p(f"M {x+32*s} {y-30*s} L {x+48*s} {y-25*s} L {x+32*s} {y-20*s} Z", 0.18, DARK),
+         p(f"M {x+18*s} {y-38*s} L {x+12*s} {y-52*s} L {x+22*s} {y-46*s} Z", 0.18, DARK),
+         line(x-20*s, y+8*s, x-22*s, y+30*s, 0.18, DARK),
+         line(x+8*s, y+8*s, x+10*s, y+30*s, 0.18, DARK),
+         p(f"M {x-30*s} {y-8*s} Q {x-46*s} {y-22*s} {x-48*s} {y-6*s}", 0.18, DARK)]
     return b
 
 
@@ -396,7 +456,7 @@ def tri(x, y, s=1.0):
 
 def f191a():
     return mfig("节南山　山势与国钧", "维石岩岩，秉国之均",
-                [(lambda x, y: mountain(x-10, y+18, 0.78) + rock(x+52, y+8, 0.55), "维石岩岩"),
+                [(lambda x, y: mountain(x-10, y+18, 0.78) + L(x-54, y+30, x+40, y+18, 0.14, LIGHT) + L(x-40, y+42, x+30, y+30, 0.14, LIGHT) + rock(x+52, y+8, 0.55), "维石岩岩"),
                  (lambda x, y: balance(x, y+6, 0.85), "秉国之均"),
                  (lambda x, y: scroll(x, y+10, 0.9), "家父作诵")],
                 "图一 · 节南山　维石岩岩，秉国之均", "节彼南山，维石岩岩。", "一百九十一")
@@ -414,7 +474,7 @@ def f192a():
     return mfig("正月　霜·言·乌", "天时失，人言起",
                 [(lambda x, y: frost(x, y+10, 0.9), "正月繁霜"),
                  (lambda x, y: mouth(x-36, y-10, 0.7) + mouth(x+34, y+8, 0.6) + L(x-10, y+18, x+18, y-14, 0.16, LIGHT), "民之讹言"),
-                 (lambda x, y: house(x-12, y+18, 0.65) + crow(x+38, y-24, 0.6), "瞻乌爰止")],
+                 (lambda x, y: small_house(x-8, y+16, 0.9) + crow(x+34, y-52, 0.55), "瞻乌爰止")],
                 "图一 · 正月　正月繁霜，民之讹言", "正月繁霜，我心忧伤。", "一百九十二")
 
 
@@ -494,7 +554,7 @@ def f197a():
     return mfig("小弁　鸒斯·周道·桑梓", "归飞有路，我行无归",
                 [(lambda x, y: crow(x-34, y-10, 0.6) + crow(x+30, y+10, 0.55), "弁彼鸒斯"),
                  (lambda x, y: road_grass(x, y+6, 0.9), "鞫为茂草"),
-                 (lambda x, y: tree(x, y+20, 0.7) + tree(x+44, y+24, 0.55), "维桑与梓")],
+                 (lambda x, y: simple_tree(x, y+22, 0.9) + simple_tree(x+40, y+26, 0.7), "维桑与梓")],
                 "图一 · 小弁　弁彼鸒斯，归飞提提", "弁彼鸒斯，归飞提提。", "一百九十七")
 
 
@@ -508,7 +568,7 @@ def f197b():
 
 def f198a():
     return mfig("巧言　簧口·毚兔·寝庙", "巧言如簧，颜之厚矣",
-                [(lambda x, y: mouth(x, y+6, 0.7) + herb(x-36, y+18, 0.5) + herb(x+36, y+18, 0.5), "巧言如簧"),
+                [(lambda x, y: mouth(x, y+6, 0.9) + reed(x-44, y+26, 0.9) + reed(x+42, y+26, 0.9), "巧言如簧"),
                  (lambda x, y: rabbit(x-32, y+12, 0.65) + dog(x+38, y+10, 0.65), "跃跃毚兔"),
                  (lambda x, y: temple(x, y+18, 0.62), "奕奕寝庙")],
                 "图一 · 巧言　巧言如簧，颜之厚矣", "巧言如簧，颜之厚矣。", "一百九十八")
@@ -531,11 +591,11 @@ def f199a():
 
 
 def f199b():
-    return mfig("何人斯　埙·篪·三物", "伯氏吹埙，仲氏吹篪",
-                [(lambda x, y: xun(x, y+6, 0.85), "伯氏吹埙"),
-                 (lambda x, y: chi(x, y+6, 0.85), "仲氏吹篪"),
-                 (lambda x, y: tri(x, y+4, 0.8), "出此三物")],
-                "图一 · 何人斯　伯氏吹埙，仲氏吹篪", "伯氏吹埙，仲氏吹篪。", "一百九十九")
+    return bfig("何人斯　门·风·声", "声同而心异",
+                [("门", "胡逝我梁，不入我门；门可入而心不入", "门"),
+                 ("风", "其为飘风，胡不自北？胡不自南？", "风"),
+                 ("声", "伯氏吹埙，仲氏吹篪；声同而心异", "声")],
+                "门可入，心不可测；埙篪同声，谗口异心。", "一百九十九")
 
 
 def f200a():
