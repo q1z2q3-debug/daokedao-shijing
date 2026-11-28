@@ -456,7 +456,7 @@ def tri(x, y, s=1.0):
 
 def f191a():
     return mfig("节南山　山势与国钧", "维石岩岩，秉国之均",
-                [(lambda x, y: mountain(x-10, y+18, 0.78) + L(x-54, y+30, x+40, y+18, 0.14, LIGHT) + L(x-40, y+42, x+30, y+30, 0.14, LIGHT) + rock(x+52, y+8, 0.55), "维石岩岩"),
+                [(lambda x, y: mountain(x-10, y+18, 0.78) + rock(x+52, y+8, 0.55), "维石岩岩"),
                  (lambda x, y: balance(x, y+6, 0.85), "秉国之均"),
                  (lambda x, y: scroll(x, y+10, 0.9), "家父作诵")],
                 "图一 · 节南山　维石岩岩，秉国之均", "节彼南山，维石岩岩。", "一百九十一")
