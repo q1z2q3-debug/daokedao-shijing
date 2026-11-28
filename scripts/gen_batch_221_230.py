@@ -804,7 +804,8 @@ FIGS = [
     ("sj229a-bai-hua", f229a), ("sj229b-du-ju", f229b),
     ("sj230a-mian-man", f230a), ("sj230b-hou-che", f230b),
 ]
-main()
+if __name__ == "__main__":
+    main()
 
 
 # ============ 第三次返工：可辨识度 ============
@@ -1183,7 +1184,8 @@ FIGS = [
     ("sj229a-bai-hua", f229a2), ("sj229b-du-ju", f229b),
     ("sj230a-mian-man", f230a2), ("sj230b-hou-che", f230b),
 ]
-main()
+if __name__ == "__main__":
+    main()
 
 
 # ============ 第四次收口 ============
@@ -1383,7 +1385,8 @@ FIGS = [
     ("sj229a-bai-hua", f229a3), ("sj229b-du-ju", f229b),
     ("sj230a-mian-man", f230a3), ("sj230b-hou-che", f230b),
 ]
-main()
+if __name__ == "__main__":
+    main()
 
 
 # ============ 第五版：语义补全 ============
@@ -1536,4 +1539,5 @@ FIGS = [
     ("sj229a-bai-hua", f229a4), ("sj229b-du-ju", f229b),
     ("sj230a-mian-man", f230a3), ("sj230b-hou-che", f230b),
 ]
-main()
+if __name__ == "__main__":
+    main()
