@@ -4,3 +4,5 @@ __pycache__/
 
 # 中间音频工作区（不入库）
 audio_work/
+assets/fig/_wip/
+docs/assets/fig/_wip/
