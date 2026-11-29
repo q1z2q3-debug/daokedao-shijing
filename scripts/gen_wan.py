@@ -64,6 +64,7 @@ body.append('<table><tr><th>项</th><th>数</th><th>说明</th></tr>'
             '<tr><td>商颂</td><td>5</td><td>那之什（那、烈祖、玄鸟、长发、殷武）</td></tr>'
             '<tr><td style="white-space:nowrap">手写图</td><td>610</td><td>每篇二图，760×540，白描不填面，纸墨五色</td></tr>'
             '<tr><td>朗读</td><td>305 段</td><td>只读原文；同一音色、同一底乐，章次不读出</td></tr>'
+            '<tr><td>离线全本</td><td>39.7 MB</td><td>安卓 APK v0.3.171：零权限、断网可读、字体内置，305 篇 610 图 305 段朗读全在包内；<a href="dl/daokedao-shijing-v0.3.171.apk">下载</a> 或扫码（首页下载块）</td></tr>'
             '</table>')
 
 body.append('<h2>带走　二维码</h2>')
