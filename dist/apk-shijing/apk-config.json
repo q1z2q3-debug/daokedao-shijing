@@ -1,0 +1,47 @@
+{
+  "slug": "shijing",
+  "out": "daokedao-shijing",
+  "package": "com.runze.daokedaoshijing",
+  "app_name": "道可道之诗经",
+  "version_code": 3173,
+  "version_name": "0.3.173",
+  "docs": "docs",
+  "entry": "index.html",
+  "copy_files": [
+    "index.html",
+    "intro.html",
+    "wan.html"
+  ],
+  "copy_dirs": [
+    "ch",
+    "assets"
+  ],
+  "site_prefixes": [
+    "https://q1z2q3-debug.github.io/daokedao-shijing/",
+    "https://q1z2q3-debug.github.io/daokedao-shijing",
+    "/daokedao-shijing/"
+  ],
+  "bare_index_fix": true,
+  "strip_blocks": [],
+  "strip_hrefs": [
+    "sitemap.xml",
+    "robots.txt",
+    "manifest.webmanifest"
+  ],
+  "strip_link_regex": [
+    "fonts/css2"
+  ],
+  "font": {
+    "family": "Noto Serif SC",
+    "weights": {
+      "400": [
+        "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+        2
+      ],
+      "700": [
+        "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
+        2
+      ]
+    }
+  }
+}
