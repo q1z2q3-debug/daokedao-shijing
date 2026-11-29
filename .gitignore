@@ -6,3 +6,10 @@ __pycache__/
 audio_work/
 assets/fig/_wip/
 docs/assets/fig/_wip/
+
+# APK 工程：资产与密钥不进库，包与 docs/dl 进库
+dist/apk-*/app/src/main/assets/
+dist/apk-*/build/
+dist/apk-*/app/build/
+dist/apk-*/.debug.keystore
+dist/*.idsig

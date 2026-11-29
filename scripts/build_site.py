@@ -163,6 +163,18 @@ def main():
                          '<a href="wan.html" style="display:inline-block;border:1px solid #994433;'
                          'padding:9px 22px;letter-spacing:2px;font-size:15px">'
                          '三百五篇全书完　·　收尾页与二维码</a></div>')
+            idx_body += ('<!-- apk-dl:start --><div style="margin:4px 0 20px;text-align:center;'
+                         'border:1px solid #DCD5C8;background:#FCFAF6;padding:14px 16px">'
+                         '<div style="font-size:12.5px;letter-spacing:2px;color:#994433;margin-bottom:8px">'
+                         '三百五篇　离线全本 · 安卓</div>'
+                         '<img src="assets/qr/apk.png" alt="《道可道之诗经》离线全本 APK 二维码" '
+                         'style="width:120px;height:120px;background:#fff;padding:6px;border:1px solid #DCD5C8">'
+                         '<p style="font-size:13px;margin:10px 0 0;letter-spacing:1px">'
+                         '扫码安装，或直接下载：<a href="dl/daokedao-shijing-v0.3.171.apk">'
+                         '<b>道可道之诗经 v0.3.171（39.7 MB）</b></a></p>'
+                         '<p style="font-size:11.5px;color:#7C6D5C;margin:6px 0 0;letter-spacing:.5px">'
+                         '零权限 · 断网可读 · 字体内置 · 305 篇 610 图 305 段朗读全在包内</p></div>'
+                         '<!-- apk-dl:end -->')
         idx_body += '<hr>'
         left = list(entries)
         for (lo, hi, name) in VOLS:

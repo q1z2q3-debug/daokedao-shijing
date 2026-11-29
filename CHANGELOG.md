@@ -1388,3 +1388,9 @@
 - 新增 `docs/wan.html`（全书完收尾页）：收尾一条线（起于「关雎」之乐，收于「殷武」之安）、成书数目表、四枚二维码、三十卷全书目录。
 - 四枚二维码（`docs/assets/qr/`）：诗经站首页、最后一篇 305 殷武、道可道总站、GitHub 源库；生成脚本 `scripts/gen_wan.py`（qrcode，纸底色）。
 - 首页与各篇页脚加「三百五篇全书完 · 收尾页与二维码」入口。
+
+## v0.3.171 — 全书离线全本 APK
+
+- 出包 `dist/daokedao-shijing-v0.3.171.apk`（39.7 MB，versionCode 3171）：305 页 + 610 图 + 305 段朗读（音频压至 32 kbps mono 16 kHz 收进包内）+ 内嵌宋体子集，零权限、断网可读。
+- 签名 `runze-release`（SHA-256 `ab46bead…`），v1/v2/v3 全通；`zipalign -c` 通过；包内 2451 条站内链接断链 0；清单 label「道可道之诗经」、minSdk 21 / target 35、无 `<uses-permission>`。
+- 发布：`docs/dl/`（同名包 + `SHA256SUMS.txt`）、首页下载块（`apk-dl` 注释块，灌资产时自动剥除）与 `docs/assets/qr/apk.png` 二维码。
