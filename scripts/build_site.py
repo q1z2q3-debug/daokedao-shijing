@@ -157,7 +157,13 @@ def main():
     if entries:
         idx_body = ('<h1>道可道之诗经</h1><div class="sub">润泽说　·　毛诗三百五篇</div>'
                     '<p style="text-align:center;font-size:14px">'
-                    '<a href="intro.html">前言</a>　·　进度 %d / 305　·　各篇可听</p><hr>' % len(entries))
+                    '<a href="intro.html">前言</a>　·　进度 %d / 305　·　各篇可听</p>' % len(entries))
+        if len(entries) >= 305:
+            idx_body += ('<div style="text-align:center;margin:6px 0 18px">'
+                         '<a href="wan.html" style="display:inline-block;border:1px solid #994433;'
+                         'padding:9px 22px;letter-spacing:2px;font-size:15px">'
+                         '三百五篇全书完　·　收尾页与二维码</a></div>')
+        idx_body += '<hr>'
         left = list(entries)
         for (lo, hi, name) in VOLS:
             vol = [e for e in entries if lo <= e["no"] <= hi]
