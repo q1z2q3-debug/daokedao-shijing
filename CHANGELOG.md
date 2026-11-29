@@ -1261,3 +1261,10 @@
 - **图**：`assets/fig/sj001a-ju-jiu-xing-cai.svg`（名物：雎鸠定偶、荇菜参差）、`sj001b-qiu-si-le.svg`（义理：求—思—乐三步、乐而不淫哀而不伤两尺）。画幅 760×540，纸墨五色，署名在框内。
 - **站点**：`scripts/build_site.py` 由 markdown 生成 `docs/index.html` 与 `docs/ch/sjNNN.html`；GitHub Pages 走 `main:/docs`。
 - **机器可读**：`book/chapters.json`（version／total／count／chapters）。
+
+## v0.3.151 — 2026-11-29
+
+- 新增 286《闵予小子》（周颂·闵予小子之什首篇，一章十一句）。
+- 图一 `sj286a-min-yu`：在疚·皇考·庭止；图二 `sj286b-ji-xu`：在疚／考祖／继序。
+- 朗读 11.49 秒，只用经文。
+- 图式新增 48.1；全书 286/305。
