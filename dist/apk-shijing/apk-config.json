@@ -3,8 +3,8 @@
   "out": "daokedao-shijing",
   "package": "com.runze.daokedaoshijing",
   "app_name": "道可道之诗经",
-  "version_code": 3173,
-  "version_name": "0.3.173",
+  "version_code": 3174,
+  "version_name": "0.3.174",
   "docs": "docs",
   "entry": "index.html",
   "copy_files": [
@@ -43,5 +43,6 @@
         2
       ]
     }
-  }
+  },
+  "paper": "#F7F4EE"
 }

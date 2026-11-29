@@ -29,15 +29,28 @@ sed 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<ma
   --java build/gen --min-sdk-version 21 --target-sdk-version 35 \
   --version-code "$CODE" --version-name "$NAME" build/res/resources.zip
 
+# 模板占位符必须洗净：__PACKAGE__ / __PAPER__ 由 apk-config.json 灌入（漏灌即启动闪退）
+PAPER=$(python3 -c "import json;print(json.load(open('apk-config.json')).get('paper','#F7F4EE'))")
+rm -rf build/src && mkdir -p build/src && cp -r app/src/main/java/. build/src/
+grep -rl "__PAPER__\|__PACKAGE__" build/src --include='*.java' | while read -r f; do
+  sed -i "s|__PAPER__|$PAPER|g; s|__PACKAGE__|$PKG|g" "$f"
+done
+if grep -rq "__PAPER__\|__PACKAGE__" build/src --include='*.java'; then
+  echo "占位符未洗净，停止出包"; exit 1
+fi
+
 # 注意：JDK 17 的 javac 不接受 -bootclasspath 与 -target 11 并用，只用 -classpath
 javac -source 11 -target 11 -encoding UTF-8 -classpath "$JAR" \
-  -d build/classes $(find app/src/main/java -name '*.java')
+  -d build/classes $(find build/src -name '*.java')
 
 "$BT/d8" --lib "$JAR" --min-api 21 --release --output build/dex $(find build/classes -name '*.class')
 
 python3 - <<'PY'
-import os, zipfile
+import os, sys, zipfile
 src = 'build/dex/classes.dex'
+d = open(src, 'rb').read()
+if b'__PAPER__' in d or b'__PACKAGE__' in d:
+    sys.exit('classes.dex 仍含占位符，拒绝签名')
 with zipfile.ZipFile('build/unsigned.apk', 'a', zipfile.ZIP_DEFLATED) as z:
     z.write(src, 'classes.dex')
 PY

@@ -7,7 +7,7 @@ URLS = {
     "sj305": S + "/ch/sj305.html",
     "zongzhan": "https://q1z2q3-debug.github.io/runze-daokedao/",
     "repo": "https://github.com/q1z2q3-debug/daokedao-shijing",
-    "apk": S + "/dl/daokedao-shijing-v0.3.173.apk",
+    "apk": S + "/dl/daokedao-shijing-v0.3.174.apk",
 }
 out = "docs/assets/qr"
 os.makedirs(out, exist_ok=True)
